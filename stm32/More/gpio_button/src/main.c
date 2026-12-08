@@ -3,6 +3,11 @@
 
 #include "stm32f1xx_hal.h"
 
+void SysTick_Handler(void)
+{
+    HAL_IncTick();
+}
+
 static void GPIO_Init(void)
 {
     __HAL_RCC_GPIOA_CLK_ENABLE();                           // enables GPIOAs peripheral clock.
