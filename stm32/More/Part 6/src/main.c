@@ -2,6 +2,7 @@
  * added the comments for better understanding incase anyone looking into this */
 
 #include "stm32f1xx_hal.h"
+#include "debounce.h"
 
 void SysTick_Handler(void)
 {
@@ -30,11 +31,19 @@ int main(void)
 {
     HAL_Init();
     GPIO_Init();
+    /*
     while (1){
         GPIO_PinState button_state;                                                                 // this stores the current digital state of the button "can be: (SET/HIGH or RESET/LOW)."
         button_state = HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0);                                         // reads the physical logic level of PA0 and stores the result in button_state.
         if (button_state == GPIO_PIN_RESET) HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_RESET);  // LOW
         else HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);                                   // HIGH
+    }
+      */  
+    while(1){
+        if (debounce_read(GPIOA, GPIO_PIN_0) == 0) // button pressed (LOW)
+            GPIOC->BSRR = (1U<<29); // turn the led on
+        else    // button released (HIGH) or unstable
+            GPIOC->BSRR = (1U<<13); // turn the led off
     }
     return 0;
 }
