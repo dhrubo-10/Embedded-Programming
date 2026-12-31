@@ -39,11 +39,18 @@ int main(void)
         else HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);                                   // HIGH
     }
       */  
+     /* method 1 */
     while(1){
         if (debounce_read(GPIOA, GPIO_PIN_0) == 0) // button pressed (LOW)
             GPIOC->BSRR = (1U<<29); // turn the led on
         else    // button released (HIGH) or unstable
             GPIOC->BSRR = (1U<<13); // turn the led off
     }
+    /* method 2 */
+    while(1){
+        if(button_is_pressed())
+            HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13); // itll run once per mechanical click. no delay needed
+    }
+
     return 0;
 }
